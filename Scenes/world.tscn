@@ -1,10 +1,29 @@
 [gd_scene format=3 uid="uid://cs5ewyw3og76c"]
 
-[ext_resource type="PackedScene" uid="uid://buoeo884sevxn" path="res://Scenes/UI.tscn" id="1_a02cp"]
+[ext_resource type="PackedScene" uid="uid://ce3gqaowsgtxn" path="res://Scenes/game_panel.tscn" id="2_go701"]
+[ext_resource type="PackedScene" uid="uid://bo3ocf6p1okls" path="res://Scenes/terminal.tscn" id="3_5a7ea"]
 
-[node name="world" type="Node2D" unique_id=758831440]
+[node name="Control" type="Control" unique_id=1726336443]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=108019929]
-zoom = Vector2(4, 4)
+[node name="game_panel" parent="." unique_id=1705744312 instance=ExtResource("2_go701")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
 
-[node name="Ui" parent="." unique_id=1328589830 instance=ExtResource("1_a02cp")]
+[node name="Terminal" parent="." unique_id=1581252397 instance=ExtResource("3_5a7ea")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0

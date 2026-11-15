@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dxlew6b2um8kt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jqt1i"]
+
+[node name="Label" type="Label" unique_id=1895726629]
+offset_right = 40.0
+offset_bottom = 21.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jqt1i")
+text = "test123"
