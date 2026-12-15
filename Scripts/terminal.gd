@@ -96,5 +96,6 @@ func _on_input_text_changed() -> void:
 func _on_input_text_set() -> void:
 	_on_input_text_changed()
 
-func _on_panel_container_mouse_entered() -> void:
+func _on_panel_container_mouse_entered(name: String) -> void:
+	print(name)
 	input_buffer.grab_focus()

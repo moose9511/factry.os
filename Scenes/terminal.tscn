@@ -129,8 +129,10 @@ caret_blink = true
 caret_blink_interval = 0.5
 caret_multiple = false
 
-[connection signal="mouse_entered" from="PanelContainer" to="." method="_on_panel_container_mouse_entered"]
-[connection signal="mouse_entered" from="PanelContainer/TerminalScroll/Lines" to="." method="_on_panel_container_mouse_entered"]
+[connection signal="mouse_entered" from="." to="." method="_on_panel_container_mouse_entered" binds= ["terminal"]]
+[connection signal="mouse_entered" from="PanelContainer" to="." method="_on_panel_container_mouse_entered" binds= ["container"]]
+[connection signal="mouse_entered" from="PanelContainer/TerminalScroll" to="." method="_on_panel_container_mouse_entered" binds= ["scroll"]]
+[connection signal="mouse_entered" from="PanelContainer/TerminalScroll/Lines" to="." method="_on_panel_container_mouse_entered" binds= ["lines"]]
 [connection signal="finished" from="PanelContainer/TerminalScroll/Lines/Output" to="." method="_on_input_text_set"]
 [connection signal="gui_input" from="PanelContainer/TerminalScroll/Lines/HBoxContainer/Input" to="." method="_on_gui_input"]
 [connection signal="text_changed" from="PanelContainer/TerminalScroll/Lines/HBoxContainer/Input" to="." method="_on_input_text_changed"]

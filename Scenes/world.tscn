@@ -2,6 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://ce3gqaowsgtxn" path="res://Scenes/game_panel.tscn" id="2_go701"]
 [ext_resource type="PackedScene" uid="uid://bo3ocf6p1okls" path="res://Scenes/terminal.tscn" id="3_5a7ea"]
+[ext_resource type="PackedScene" uid="uid://cthdhnq61jtff" path="res://Scenes/world_viewport.tscn" id="3_8j60k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5a7ea"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
 
 [node name="Control" type="Control" unique_id=1726336443]
 layout_mode = 3
@@ -27,3 +35,12 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 grow_vertical = 0
+
+[node name="world_viewport_container" type="PanelContainer" parent="." unique_id=882710366]
+layout_mode = 1
+offset_right = 1341.0
+offset_bottom = 705.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5a7ea")
+
+[node name="world_viewport" parent="world_viewport_container" unique_id=2108345041 instance=ExtResource("3_8j60k")]
+layout_mode = 2
