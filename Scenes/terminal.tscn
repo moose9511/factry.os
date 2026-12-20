@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bo3ocf6p1okls"]
 
 [ext_resource type="Script" uid="uid://bu1asyicoonm0" path="res://Scripts/terminal.gd" id="1_0dftn"]
+[ext_resource type="Script" uid="uid://b0cv8y7a2bua1" path="res://Scripts/ResizeChildren.gd" id="1_rwk22"]
 [ext_resource type="Script" uid="uid://dcj53kj572d64" path="res://Scripts/position_anchor.gd" id="2_rwk22"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqt1i"]
@@ -11,14 +12,6 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1, 1, 1, 1)
 
-[sub_resource type="ImageTexture" id="ImageTexture_0dftn"]
-
-[sub_resource type="ImageTexture" id="ImageTexture_xws0m"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_niaxb"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qg0wq"]
-
 [sub_resource type="GDScript" id="GDScript_xws0m"]
 script/source = "extends ScrollContainer
 
@@ -27,25 +20,34 @@ func _on_output_finished() -> void:
 	
 "
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0dftn"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o06y3"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xws0m"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k7acu"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rwk22"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5v1tr"]
 
-[node name="Terminal" type="Control" unique_id=1581252397 node_paths=PackedStringArray("input_buffer", "output_buffer", "working_dir_label", "scroll")]
+[node name="Terminal" type="Control" unique_id=1975738580 node_paths=PackedStringArray("affected_controls")]
 layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_rwk22")
+node_size = Vector2(800, 240)
+affected_controls = [NodePath("TerminalNode/PanelContainer")]
+
+[node name="TerminalNode" type="Control" parent="." unique_id=1581252397 node_paths=PackedStringArray("buffer", "scroll")]
 anchors_preset = 0
 pivot_offset_ratio = Vector2(0.5, 1)
 offset_transform_position = Vector2(2, 0)
 script = ExtResource("1_0dftn")
-input_buffer = NodePath("PanelContainer/TerminalScroll/Lines/HBoxContainer/Input")
-output_buffer = NodePath("PanelContainer/TerminalScroll/Lines/Output")
-working_dir_label = NodePath("PanelContainer/TerminalScroll/Lines/HBoxContainer/WorkingDirectory")
+buffer = NodePath("PanelContainer/TerminalScroll/buffer")
 scroll = NodePath("PanelContainer/TerminalScroll")
 metadata/_edit_use_anchors_ = true
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=526351862]
+[node name="PanelContainer" type="PanelContainer" parent="TerminalNode" unique_id=526351862]
 clip_contents = true
 layout_mode = 1
 anchors_preset = 8
@@ -53,8 +55,8 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_top = -234.0
-offset_right = 1004.0
+offset_top = -240.0
+offset_right = 800.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 1)
@@ -63,77 +65,49 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_jqt1i")
 script = ExtResource("2_rwk22")
 position_anchor = "Bottom Left"
 
-[node name="TerminalScroll" type="ScrollContainer" parent="PanelContainer" unique_id=1171831147]
+[node name="TerminalScroll" type="ScrollContainer" parent="TerminalNode/PanelContainer" unique_id=1171831147]
 layout_mode = 2
-theme_override_colors/scroll_hint_vertical_color = Color(0, 0, 0, 0)
-theme_override_colors/scroll_hint_horizontal_color = Color(0, 0, 0, 0)
-theme_override_icons/scroll_hint_vertical = SubResource("ImageTexture_0dftn")
-theme_override_icons/scroll_hint_horizontal = SubResource("ImageTexture_xws0m")
-theme_override_styles/panel = SubResource("StyleBoxEmpty_niaxb")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_qg0wq")
 follow_focus = true
 horizontal_scroll_mode = 0
-vertical_scroll_mode = 4
 script = SubResource("GDScript_xws0m")
 
-[node name="Lines" type="VBoxContainer" parent="PanelContainer/TerminalScroll" unique_id=1876638128]
-clip_contents = true
+[node name="buffer" type="TextEdit" parent="TerminalNode/PanelContainer/TerminalScroll" unique_id=56173424]
+propagate_maximum_size = true
 layout_mode = 2
 size_flags_horizontal = 3
-offset_transform_enabled = true
-offset_transform_position = Vector2(2, 0)
-theme_override_constants/separation = 0
-
-[node name="Output" type="RichTextLabel" parent="PanelContainer/TerminalScroll/Lines" unique_id=263947056]
-layout_mode = 2
-focus_mode = 2
-theme_override_constants/line_separation = 2
-fit_content = true
-scroll_active = false
-autowrap_mode = 1
-shortcut_keys_enabled = false
-selection_enabled = true
-
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/TerminalScroll/Lines" unique_id=839476488]
-layout_mode = 2
-focus_mode = 2
-theme_override_constants/separation = 0
-
-[node name="WorkingDirectory" type="Label" parent="PanelContainer/TerminalScroll/Lines/HBoxContainer" unique_id=879803789]
-layout_mode = 2
-size_flags_vertical = 1
-text = "F:\\factry> "
-
-[node name="Input" type="TextEdit" parent="PanelContainer/TerminalScroll/Lines/HBoxContainer" unique_id=376810084]
-custom_minimum_size = Vector2(0, 23)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-offset_transform_enabled = true
-focus_mode = 1
-theme_override_constants/caret_width = 8
+size_flags_vertical = 3
+theme_override_colors/search_result_color = Color(0, 0, 0, 0)
+theme_override_colors/search_result_border_color = Color(0.3019608, 0.3019608, 0.3019608, 0)
+theme_override_colors/caret_color = Color(1, 1, 1, 1)
+theme_override_colors/caret_background_color = Color(0, 0, 0, 1)
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/selection_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_readonly_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_colors/font_placeholder_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_colors/background_color = Color(0, 0, 0, 1)
+theme_override_colors/current_line_color = Color(0.2509804, 0.2509804, 0.25882354, 0)
+theme_override_colors/word_highlighted_color = Color(0.5019608, 0.5019608, 0.5019608, 0)
+theme_override_constants/caret_width = 12
+theme_override_constants/outline_size = 0
 theme_override_constants/line_spacing = 0
-theme_override_constants/wrap_offset = 10
-theme_override_styles/normal = SubResource("StyleBoxEmpty_0dftn")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_xws0m")
-theme_override_styles/read_only = SubResource("StyleBoxEmpty_rwk22")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_o06y3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_k7acu")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_5v1tr")
 context_menu_enabled = false
 emoji_menu_enabled = false
+selecting_enabled = false
 drag_and_drop_selection_enabled = false
 middle_mouse_paste_enabled = false
 wrap_mode = 1
 autowrap_mode = 1
 scroll_fit_content_height = true
-scroll_fit_content_width = true
 caret_blink = true
-caret_blink_interval = 0.5
 caret_multiple = false
 
-[connection signal="mouse_entered" from="." to="." method="_on_panel_container_mouse_entered" binds= ["terminal"]]
-[connection signal="mouse_entered" from="PanelContainer" to="." method="_on_panel_container_mouse_entered" binds= ["container"]]
-[connection signal="mouse_entered" from="PanelContainer/TerminalScroll" to="." method="_on_panel_container_mouse_entered" binds= ["scroll"]]
-[connection signal="mouse_entered" from="PanelContainer/TerminalScroll/Lines" to="." method="_on_panel_container_mouse_entered" binds= ["lines"]]
-[connection signal="finished" from="PanelContainer/TerminalScroll/Lines/Output" to="." method="_on_input_text_set"]
-[connection signal="gui_input" from="PanelContainer/TerminalScroll/Lines/HBoxContainer/Input" to="." method="_on_gui_input"]
-[connection signal="text_changed" from="PanelContainer/TerminalScroll/Lines/HBoxContainer/Input" to="." method="_on_input_text_changed"]
-[connection signal="text_set" from="PanelContainer/TerminalScroll/Lines/HBoxContainer/Input" to="." method="_on_input_text_set"]
+[connection signal="mouse_entered" from="TerminalNode/PanelContainer" to="TerminalNode" method="_on_panel_container_mouse_entered"]
+[connection signal="caret_changed" from="TerminalNode/PanelContainer/TerminalScroll/buffer" to="TerminalNode" method="_on_buffer_caret_changed"]
+[connection signal="gui_input" from="TerminalNode/PanelContainer/TerminalScroll/buffer" to="TerminalNode" method="_on_gui_input"]
+[connection signal="text_changed" from="TerminalNode/PanelContainer/TerminalScroll/buffer" to="TerminalNode" method="_on_input_text_changed"]
+[connection signal="text_set" from="TerminalNode/PanelContainer/TerminalScroll/buffer" to="TerminalNode" method="_on_input_text_changed"]

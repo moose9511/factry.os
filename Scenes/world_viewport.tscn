@@ -1,24 +1,47 @@
 [gd_scene format=3 uid="uid://cthdhnq61jtff"]
 
-[ext_resource type="Texture2D" uid="uid://bnal1vjibtlmt" path="res://Assets/Textures/shit.jpg" id="1_4pf0f"]
-[ext_resource type="Script" uid="uid://cdgkjte3o7dh2" path="res://Scripts/WorldMovement.gd" id="2_egxfc"]
+[ext_resource type="Script" uid="uid://b0cv8y7a2bua1" path="res://Scripts/ResizeChildren.gd" id="1_egxfc"]
 
-[node name="world_viewport" type="Control" unique_id=2108345041]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e17h2"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8j60k"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="world_viewport" type="Control" unique_id=2108345041 node_paths=PackedStringArray("affected_controls", "viewport")]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_egxfc")
+node_size = Vector2(1440, 840)
+affected_controls = [NodePath("PanelContainer/SubViewportContainer")]
+viewport = NodePath("PanelContainer/SubViewportContainer/SubViewport")
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1908293880]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1579922228]
 layout_mode = 0
-offset_right = 1337.0
-offset_bottom = 701.0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_e17h2")
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=528686254]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="PanelContainer" unique_id=1908293880]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="PanelContainer/SubViewportContainer" unique_id=528686254]
 handle_input_locally = false
-size = Vector2i(1337, 701)
+size = Vector2i(1440, 840)
 render_target_update_mode = 4
 
-[node name="Shit" type="Sprite2D" parent="SubViewportContainer/SubViewport" unique_id=458039295]
-position = Vector2(600, 500)
-scale = Vector2(14, 14)
-texture = ExtResource("1_4pf0f")
-script = ExtResource("2_egxfc")
+[node name="Node2D" type="Node2D" parent="PanelContainer/SubViewportContainer/SubViewport" unique_id=121647632]
+
+[node name="Panel" type="Panel" parent="PanelContainer/SubViewportContainer/SubViewport/Node2D" unique_id=1764454505]
+custom_minimum_size = Vector2(1440, 800)
+offset_left = -2.0
+offset_right = 1438.0
+offset_bottom = 840.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8j60k")
+
+[connection signal="resized" from="." to="." method="_on_resized"]

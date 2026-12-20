@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cs5ewyw3og76c"]
+
+[ext_resource type="Script" uid="uid://cbplhojybaok7" path="res://Scripts/game_manager.gd" id="1_8j60k"]
+[ext_resource type="PackedScene" uid="uid://ce3gqaowsgtxn" path="res://Scenes/game_panel.tscn" id="2_go701"]
+[ext_resource type="PackedScene" uid="uid://bo3ocf6p1okls" path="res://Scenes/terminal.tscn" id="3_5a7ea"]
+[ext_resource type="PackedScene" uid="uid://cthdhnq61jtff" path="res://Scenes/world_viewport.tscn" id="3_8j60k"]
+[ext_resource type="Texture2D" uid="uid://qvlpq431i55g" path="res://Assets/Textures/basesvg.svg" id="7_k7acu"]
+[ext_resource type="Script" uid="uid://uumbxa1drjol" path="res://Scripts/CameraMovement.gd" id="7_o06y3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ukr8"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="GDScript" id="GDScript_5ukr8"]
+script/source = "extends SubViewport
+"
+
+[node name="Control" type="Control" unique_id=1726336443]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameManager" type="Node" parent="." unique_id=473862508]
+script = ExtResource("1_8j60k")
+
+[node name="game_panel" parent="." unique_id=1705744312 instance=ExtResource("2_go701")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5ukr8")
+
+[node name="Terminal" parent="." unique_id=1581252397 instance=ExtResource("3_5a7ea")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="world_viewport" parent="." unique_id=2108345041 instance=ExtResource("3_8j60k")]
+visible = false
+layout_mode = 0
+node_size = Vector2(1440, 838)
+
+[node name="world_view" type="SubViewportContainer" parent="." unique_id=419594087 node_paths=PackedStringArray("cam", "viewport")]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 1918.0
+offset_bottom = 840.0
+script = ExtResource("7_o06y3")
+cam = NodePath("SubViewport/Camera2D")
+viewport = NodePath("SubViewport")
+
+[node name="SubViewport" type="SubViewport" parent="world_view" unique_id=1635457759]
+handle_input_locally = false
+size = Vector2i(1916, 838)
+render_target_update_mode = 4
+script = SubResource("GDScript_5ukr8")
+
+[node name="Camera2D" type="Camera2D" parent="world_view/SubViewport" unique_id=643419147]
+position = Vector2(828, 391)
+zoom = Vector2(0.5, 0.5)
+
+[node name="Basesvg" type="Sprite2D" parent="world_view/SubViewport" unique_id=483701076]
+position = Vector2(1527, 431.00003)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("7_k7acu")
+
+[connection signal="gui_input" from="world_view" to="world_view" method="_on_gui_input"]
