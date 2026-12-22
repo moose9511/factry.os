@@ -41,6 +41,8 @@ func execute_commands(argv: PackedStringArray) -> void:
 			write('1 probe found, connecting...')
 			await wait(1.3)
 			write('probe1 succesfully connected')
+		'home':
+			pass
 		_:
 			write('unrecognized command, \"'+argv[0]+'\".')
 	
@@ -74,14 +76,15 @@ func _on_gui_input(event: InputEvent) -> void:
 		await enter_command(input)
 		allow_user_input = true
 
+	# stop event if user clicks mouse, or user input is disabled while always letting the user do certain events
 	var is_scroll = false
 	for input in always_allowed_inputs:
 		if (event is InputEventMouseButton and 
 		   (event.button_index == MOUSE_BUTTON_WHEEL_DOWN or event.button_index == MOUSE_BUTTON_WHEEL_UP)):
 			is_scroll = true
-	# stop event if user clicks mouse, or user input is disabled while always letting the user do certain events
 	if not is_scroll and (event is InputEventMouse or not allow_user_input):
 		accept_event()
+		return
 	
 	# stop user from deleting already printed text
 	if event.is_action('ui_text_backspace'):

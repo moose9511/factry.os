@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://cs5ewyw3og76c"]
+
+[ext_resource type="PackedScene" path="res://Scenes/game_panel.tscn" id="1_21xkr"]
+[ext_resource type="StyleBox" uid="uid://beunimtor5rtn" path="res://Assets/Styles/stdbox.tres" id="2_6bp64"]
+[ext_resource type="Script" uid="uid://cbplhojybaok7" path="res://Scripts/game_manager.gd" id="3_344ge"]
+[ext_resource type="Script" uid="uid://uumbxa1drjol" path="res://Scripts/CameraMovement.gd" id="4_ynf5e"]
+[ext_resource type="PackedScene" uid="uid://bxmigfgg5d2va" path="res://Scenes/base.tscn" id="5_hptm8"]
+[ext_resource type="Script" uid="uid://bu1asyicoonm0" path="res://Scripts/terminal.gd" id="6_d1ilt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ukr8"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o06y3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k7acu"]
+
+[node name="main" type="Control" unique_id=1726336443]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg_panel" parent="." unique_id=1705744312 instance=ExtResource("1_21xkr")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+theme_override_styles/panel = ExtResource("2_6bp64")
+
+[node name="game_manager" type="Node" parent="." unique_id=473862508]
+script = ExtResource("3_344ge")
+
+[node name="game_and_terminal_view" type="VBoxContainer" parent="." unique_id=793099932]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="game_and_side_view" type="HBoxContainer" parent="game_and_terminal_view" unique_id=310441018]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 80.0
+
+[node name="viewport_panel" type="PanelContainer" parent="game_and_terminal_view/game_and_side_view" unique_id=1789401957]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 77.0
+theme_override_styles/panel = ExtResource("2_6bp64")
+
+[node name="viewport_container" type="SubViewportContainer" parent="game_and_terminal_view/game_and_side_view/viewport_panel" unique_id=419594087 node_paths=PackedStringArray("cam", "viewport")]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 77.0
+stretch = true
+script = ExtResource("4_ynf5e")
+cam = NodePath("subviewport/camera")
+viewport = NodePath("subviewport")
+
+[node name="subviewport" type="SubViewport" parent="game_and_terminal_view/game_and_side_view/viewport_panel/viewport_container" unique_id=1635457759]
+handle_input_locally = false
+size = Vector2i(1471, 856)
+render_target_update_mode = 4
+
+[node name="camera" type="Camera2D" parent="game_and_terminal_view/game_and_side_view/viewport_panel/viewport_container/subviewport" unique_id=643419147]
+
+[node name="base" parent="game_and_terminal_view/game_and_side_view/viewport_panel/viewport_container/subviewport" unique_id=1002214678 instance=ExtResource("5_hptm8")]
+
+[node name="side_panel" type="PanelContainer" parent="game_and_terminal_view/game_and_side_view" unique_id=1679971231]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 23.0
+theme_override_styles/panel = ExtResource("2_6bp64")
+
+[node name="terminal_panel" type="PanelContainer" parent="game_and_terminal_view" unique_id=1337690197 node_paths=PackedStringArray("buffer", "scroll")]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 20.0
+theme_override_styles/panel = ExtResource("2_6bp64")
+script = ExtResource("6_d1ilt")
+buffer = NodePath("terminal_scroll/buffer")
+scroll = NodePath("terminal_scroll")
+
+[node name="terminal_scroll" type="ScrollContainer" parent="game_and_terminal_view/terminal_panel" unique_id=1766833564]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="buffer" type="TextEdit" parent="game_and_terminal_view/terminal_panel/terminal_scroll" unique_id=775985919]
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/search_result_color = Color(0, 0, 0, 0)
+theme_override_colors/search_result_border_color = Color(0.3019608, 0.3019608, 0.3019608, 0)
+theme_override_colors/caret_color = Color(1, 1, 1, 1)
+theme_override_colors/caret_background_color = Color(0, 0, 0, 1)
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/selection_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_readonly_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_colors/font_placeholder_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_colors/background_color = Color(0, 0, 0, 1)
+theme_override_colors/current_line_color = Color(0.2509804, 0.2509804, 0.25882354, 0)
+theme_override_colors/word_highlighted_color = Color(0.5019608, 0.5019608, 0.5019608, 0)
+theme_override_constants/caret_width = 12
+theme_override_constants/outline_size = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_5ukr8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o06y3")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_k7acu")
+context_menu_enabled = false
+emoji_menu_enabled = false
+selecting_enabled = false
+drag_and_drop_selection_enabled = false
+middle_mouse_paste_enabled = false
+wrap_mode = 1
+autowrap_mode = 1
+scroll_fit_content_height = true
+caret_blink = true
+caret_multiple = false
+
+[connection signal="gui_input" from="game_and_terminal_view/game_and_side_view/viewport_panel/viewport_container" to="game_and_terminal_view/game_and_side_view/viewport_panel/viewport_container" method="_on_gui_input"]
+[connection signal="mouse_entered" from="game_and_terminal_view/terminal_panel" to="game_and_terminal_view/terminal_panel" method="_on_panel_container_mouse_entered"]
+[connection signal="caret_changed" from="game_and_terminal_view/terminal_panel/terminal_scroll/buffer" to="game_and_terminal_view/terminal_panel" method="_on_buffer_caret_changed"]
+[connection signal="gui_input" from="game_and_terminal_view/terminal_panel/terminal_scroll/buffer" to="game_and_terminal_view/terminal_panel" method="_on_gui_input"]
+[connection signal="text_changed" from="game_and_terminal_view/terminal_panel/terminal_scroll/buffer" to="game_and_terminal_view/terminal_panel" method="_on_input_text_changed"]
+[connection signal="text_set" from="game_and_terminal_view/terminal_panel/terminal_scroll/buffer" to="game_and_terminal_view/terminal_panel" method="_on_input_text_changed"]

@@ -1,24 +1,7 @@
 [gd_scene format=3 uid="uid://bo3ocf6p1okls"]
 
 [ext_resource type="Script" uid="uid://bu1asyicoonm0" path="res://Scripts/terminal.gd" id="1_0dftn"]
-[ext_resource type="Script" uid="uid://b0cv8y7a2bua1" path="res://Scripts/ResizeChildren.gd" id="1_rwk22"]
-[ext_resource type="Script" uid="uid://dcj53kj572d64" path="res://Scripts/position_anchor.gd" id="2_rwk22"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqt1i"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-
-[sub_resource type="GDScript" id="GDScript_xws0m"]
-script/source = "extends ScrollContainer
-
-func _on_output_finished() -> void:
-	pass
-	
-"
+[ext_resource type="StyleBox" uid="uid://beunimtor5rtn" path="res://Assets/Styles/stdbox.tres" id="3_1llhr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o06y3"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -31,47 +14,23 @@ border_color = Color(0, 0, 0, 0)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5v1tr"]
 
-[node name="Terminal" type="Control" unique_id=1975738580 node_paths=PackedStringArray("affected_controls")]
-layout_mode = 3
-anchors_preset = 0
-script = ExtResource("1_rwk22")
-node_size = Vector2(800, 240)
-affected_controls = [NodePath("TerminalNode/PanelContainer")]
-
-[node name="TerminalNode" type="Control" parent="." unique_id=1581252397 node_paths=PackedStringArray("buffer", "scroll")]
-anchors_preset = 0
-pivot_offset_ratio = Vector2(0.5, 1)
-offset_transform_position = Vector2(2, 0)
-script = ExtResource("1_0dftn")
-buffer = NodePath("PanelContainer/TerminalScroll/buffer")
-scroll = NodePath("PanelContainer/TerminalScroll")
-metadata/_edit_use_anchors_ = true
-
-[node name="PanelContainer" type="PanelContainer" parent="TerminalNode" unique_id=526351862]
+[node name="terminal_panel" type="PanelContainer" unique_id=526351862 node_paths=PackedStringArray("buffer", "scroll")]
 clip_contents = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_top = -240.0
 offset_right = 800.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_bottom = 240.0
 pivot_offset_ratio = Vector2(0.5, 1)
 offset_transform_enabled = true
-theme_override_styles/panel = SubResource("StyleBoxFlat_jqt1i")
-script = ExtResource("2_rwk22")
-position_anchor = "Bottom Left"
+theme_override_styles/panel = ExtResource("3_1llhr")
+script = ExtResource("1_0dftn")
+buffer = NodePath("terminal_scroll/buffer")
+scroll = NodePath("terminal_scroll")
 
-[node name="TerminalScroll" type="ScrollContainer" parent="TerminalNode/PanelContainer" unique_id=1171831147]
+[node name="terminal_scroll" type="ScrollContainer" parent="." unique_id=1171831147]
 layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0
-script = SubResource("GDScript_xws0m")
 
-[node name="buffer" type="TextEdit" parent="TerminalNode/PanelContainer/TerminalScroll" unique_id=56173424]
+[node name="buffer" type="TextEdit" parent="terminal_scroll" unique_id=56173424]
 propagate_maximum_size = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -105,9 +64,3 @@ autowrap_mode = 1
 scroll_fit_content_height = true
 caret_blink = true
 caret_multiple = false
-
-[connection signal="mouse_entered" from="TerminalNode/PanelContainer" to="TerminalNode" method="_on_panel_container_mouse_entered"]
-[connection signal="caret_changed" from="TerminalNode/PanelContainer/TerminalScroll/buffer" to="TerminalNode" method="_on_buffer_caret_changed"]
-[connection signal="gui_input" from="TerminalNode/PanelContainer/TerminalScroll/buffer" to="TerminalNode" method="_on_gui_input"]
-[connection signal="text_changed" from="TerminalNode/PanelContainer/TerminalScroll/buffer" to="TerminalNode" method="_on_input_text_changed"]
-[connection signal="text_set" from="TerminalNode/PanelContainer/TerminalScroll/buffer" to="TerminalNode" method="_on_input_text_changed"]
