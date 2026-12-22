@@ -12,11 +12,11 @@ var anchor_point: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	if cam == null:
-		var children := find_children('*', 'Camera2D')
-		cam = children.get(0)
+		var child = find_children('*', 'Camera2D').get(0)
+		cam = child
 	if viewport == null:
-		var children := find_children('*', 'SubViewport')
-		cam = children.get(0)
+		var child = find_children('*', 'SubViewport').get(0)
+		viewport = child
 
 func _on_gui_input(event: InputEvent) -> void:
 	# handles dragging
